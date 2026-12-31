@@ -180,7 +180,7 @@ Inside GDB:
 (gdb) break main
 (gdb) run
 (gdb) next        # step line by line
-(gdb) print model # inspect a glm::mat4 (needs the pretty-printer from launch.json)
+(gdb) print state # inspect a local variable once main() has started
 (gdb) continue
 (gdb) quit
 ```
@@ -278,8 +278,8 @@ Load and use them with the `Shader` class (see `src/shader.cpp` for the implemen
 Shader shader("shaders/vertex.glsl", "shaders/fragment.glsl");
 
 shader.use();
-shader.setMat4("uModel", model);          // uniform setters
-shader.setVec3("uColor", glm::vec3(1, 0, 0));
+shader.setMat4("uModel", model);            // uniform from vertex.glsl
+shader.setMat4("uProjection", projection);  // uniform from vertex.glsl
 ```
 
 Useful details:
@@ -287,7 +287,7 @@ Useful details:
 - Paths are **relative to the project**, never absolute — `resolveProjectPath()` searches the current working directory, then the folder of the executable, then the project root recorded at compile time.
 - Shader and link errors throw a `std::runtime_error` containing the OpenGL info log, so a typo in a shader is reported with the exact line.
 - Setting a uniform that does not exist throws with a helpful message (this catches spelling mistakes early).
-- Add more uniform setters if you need them (`setInt`, `setFloat`, `setVec3`, `setMat4` are provided).
+- Uniform setters for the common cases are ready to use: `setInt`, `setFloat`, `setVec3` and `setMat4`.
 
 ---
 
@@ -309,13 +309,14 @@ const std::filesystem::path texturePath = resolveProjectPath("assets/textures/br
 
 ### Publishing this repository (one time)
 
+This repository is already initialized with an initial commit. Add your GitHub remote and push:
+
 ```bash
-git init
-git add .
-git commit -m "OpenGL project template"
 git remote add origin https://github.com/<your-name>/<your-repo>.git
 git push -u origin main
 ```
+
+(For a fresh copy of the template files, run `git init`, `git add .` and `git commit -m "OpenGL project template"` first.)
 
 Then on GitHub: **Settings → General → Template repository → tick "Template repository"**.
 
