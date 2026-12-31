@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: configure (debug)",
+      "type": "shell",
+      "command": "cmake --preset debug",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "detail": "Generates the build files in build/ using the debug preset."
+    },
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "cmake --build --preset debug",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "CMake: configure (debug)",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Builds the debug executable. Runs automatically before F5."
+    },
+    {
+      "label": "CMake: configure (release)",
+      "type": "shell",
+      "command": "cmake --preset default",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "detail": "Generates the build files in build/ using the default (Release) preset."
+    },
+    {
+      "label": "build-release",
+      "type": "shell",
+      "command": "cmake --build --preset default",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "CMake: configure (release)",
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "detail": "Builds the optimized Release executable."
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "${command:cmake.launchTargetPath}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "build",
+      "problemMatcher": [],
+      "detail": "Runs the application (the path comes from the CMake Tools extension)."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# --- Build output -----------------------------------------------------------
+build/
+cmake-build-*/
+compile_commands.json
+CMakeUserPresets.json
+
+# --- Editors / tooling ------------------------------------------------------
+.cache/
+.idea/
+*.swp
+*~
+
+# --- OS ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db

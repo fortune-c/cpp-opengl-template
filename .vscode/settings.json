@@ -1,0 +1,22 @@
+{
+  // CMake Tools always uses the presets from CMakePresets.json.
+  // On first open CMake Tools asks for a Configure Preset - choose "debug",
+  // because the build task and the F5 debug configuration below assume it.
+  // The active presets are shown in the status bar.
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  // F5 builds explicitly with the debug preset (see preLaunchTask in
+  // launch.json), so CMake Tools must not start a second build with whatever
+  // preset happens to be active.
+  "cmake.buildBeforeRun": false,
+  // Make the compiler database available to clangd and the C/C++ extension.
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  // Syntax highlighting for the shader files in shaders/. GLSL looks close
+  // enough to C, so this works without installing another extension.
+  "files.associations": {
+    "*.glsl": "c",
+    "*.vert": "c",
+    "*.frag": "c"
+  }
+}
