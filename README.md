@@ -1,5 +1,7 @@
 # C++ OpenGL Template
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A clean, reusable starter template for OpenGL 3.3 (Core Profile) projects on Ubuntu with C++17, CMake and Ninja.
 
 Clone it, rename it, build it — and start writing rendering code. **GLFW, GLAD 2 and GLM are downloaded and configured automatically by CMake**, so there is no manual dependency setup.
@@ -23,6 +25,7 @@ The template comes with a small working demo: an OpenGL window showing a slowly 
 11. [Starting a new project from the template](#11-starting-a-new-project-from-the-template)
 12. [Renaming the project](#12-renaming-the-project)
 13. [Troubleshooting](#13-troubleshooting)
+14. [License](#14-license)
 
 ---
 
@@ -194,6 +197,7 @@ Inside GDB:
 ├── CMakeLists.txt          # project definition, dependencies, targets
 ├── CMakePresets.json       # "default" (Release) and "debug" (Debug) presets
 ├── README.md               # this file
+├── LICENSE                 # MIT license
 ├── .gitignore              # ignores build/, compile_commands.json, ...
 ├── .vscode/                # VS Code: extensions, settings, tasks, launch
 ├── include/
@@ -391,3 +395,11 @@ Check the terminal output: it prints the OpenGL version, renderer and any shader
 
 **Preset `X` was not found**
 Presets require CMake ≥ 3.22 (`sudo apt install cmake` on Ubuntu 22.04 or newer). Run `cmake --list-presets` to see the available presets.
+
+---
+
+## 14. License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for the full text.
+
+You are free to use it as the base of your own projects, including commercial ones, as long as the copyright notice is kept.
